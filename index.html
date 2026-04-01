@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #ff4d88;
+    color: white;
+    margin: 10px;
+    font-size: 16px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+}
+
+img {
+    width: 200px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+    <h1>Hey you ❤️</h1>
+    <p>I made something for you…</p>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <br>
+    <button onclick="startGame()">Start</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+    <h2>Puzzle 1 🧠</h2>
+    <p>What’s something I always tell you?</p>
+    <input id="a1">
+    <br>
+    <button onclick="check1()">Submit</button>
+    <p id="e1"></p>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen">
+    <h2>Puzzle 2 💭</h2>
+    <p>Where did we first meet?</p>
+    <button onclick="wrong('ehhh not this 😝')">School</button>
+    <button onclick="correct(4)">Online</button>
+    <button onclick="wrong('nice try HAHA')">Cafe</button>
+    <p id="e2"></p>
+</div>
+
+<!-- SCREEN 4 -->
+<div id="s4" class="screen">
+    <h2>Memory Test 🧸</h2>
+    <p>What’s my favourite thing about you?</p>
+    <button onclick="wrong('no but that’s still true 😭')">Your looks</button>
+    <button onclick="wrong('okay this is kinda true also')">Your laugh</button>
+    <button onclick="correct(5)">Everything</button>
+    <p id="e3"></p>
+</div>
+
+<!-- SCREEN 5 -->
+<div id="s5" class="screen">
+    <h2>Mini Game 🎯</h2>
+    <p>Tap the correct button 3 times!</p>
+    <button onclick="tapGame()">Tap me!</button>
+    <p id="tapCount"></p>
+</div>
+
+<!-- SCREEN 6 -->
+<div id="s6" class="screen">
+    <h2>Final Puzzle ❤️</h2>
+    <p>Type our special word</p>
+    <input id="a2">
+    <br>
+    <button onclick="check2()">Unlock</button>
+    <p id="e4"></p>
+</div>
+
+<!-- SCREEN 7 -->
+<div id="s7" class="screen">
+    <h1>I love you ❤️</h1>
+    <img src="https://media.giphy.com/media/l4FGGafcOHmrlQxG0/giphy.gif">
+    <p>
+        You’re honestly the best thing that’s ever happened to me.<br>
+        I made this just for you… and I’d do it again 100 times.
+    </p>
+</div>
+
+</div>
+
+<script>
+let tap = 0;
+
+function show(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById("s"+id).classList.add("active");
+}
+
+function startGame(){
+    document.getElementById("bgm").play();
+    show(2);
+}
+
+function check1(){
+    let v = document.getElementById("a1").value.toLowerCase();
+    if(v.includes("love")){
+        show(3);
+    } else {
+        document.getElementById("e1").innerText = "hmm… you sure? 😏";
+    }
+}
+
+function correct(nextScreen){
+    show(nextScreen);
+}
+
+function wrong(msg){
+    document.getElementById("e2").innerText = msg;
+    document.getElementById("e3").innerText = msg;
+}
+
+function tapGame(){
+    tap++;
+    document.getElementById("tapCount").innerText = "Progress: " + tap + "/3";
+    if(tap >= 3){
+        show(6);
+    }
+}
+
+function check2(){
+    let v = document.getElementById("a2").value.toLowerCase();
+    if(v === "forever"){
+        show(7);
+    } else {
+        document.getElementById("e4").innerText = "nopeee 😆 try again";
+    }
+}
+</script>
+
+</body>
+</html>
