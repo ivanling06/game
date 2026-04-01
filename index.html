@@ -1,187 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ✨</title>
+    <style>
+        :root {
+            --primary: #ff8fa3;
+            --secondary: #ffb3c1;
+            --accent: #fb6f92;
+            --bg: #fff0f3;
+            --text: #5c2d35;
+        }
 
-<style>
-body {
-    margin: 0;
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-    overflow: hidden;
-    color: white;
-    text-align: center;
-}
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#ffb3c1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
 
-.container {
-    padding: 20px;
-}
+        /* Glassmorphism Card */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 20px;
+            box-shadow: 0 10px 30px rgba(255, 143, 163, 0.2);
+            border: 2px solid white;
+            position: relative;
+            z-index: 10;
+        }
 
-.screen {
-    display: none;
-    animation: fadeIn 0.8s ease;
-}
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
 
-.active {
-    display: block;
-}
+        .screen.active {
+            display: flex;
+            animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-button {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 12px;
-    background: #ff4d88;
-    color: white;
-    margin: 10px;
-    font-size: 16px;
-}
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-input {
-    padding: 10px;
-    border-radius: 10px;
-    border: none;
-    width: 80%;
-}
+        /* Buttons & Inputs */
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 143, 163, 0.3);
+            font-size: 1rem;
+        }
 
-img {
-    width: 200px;
-    border-radius: 15px;
-    margin-top: 15px;
-}
+        button:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px);}
-    to { opacity: 1; transform: translateY(0);}
-}
-</style>
+        button.secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        input {
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+            width: 80%;
+            outline: none;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Media */
+        img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Music Toggle */
+        .music-ctrl {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 15%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .feedback {
+            font-size: 0.9rem;
+            color: var(--accent);
+            height: 20px;
+        }
+    </style>
 </head>
-
 <body>
 
+<div class="music-ctrl" onclick="toggleMusic()">🎵</div>
 <audio id="bgm" loop>
-  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
 </audio>
 
 <div class="container">
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
 
-<!-- SCREEN 1 -->
-<div id="s1" class="screen active">
-    <h1>Hey you ❤️</h1>
-    <p>I made something for you…</p>
-    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
-    <br>
-    <button onclick="startGame()">Start</button>
-</div>
+    <div id="s1" class="screen active">
+        <h1>Hi beautiful ✨</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6bmN4ZzV4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3oriO0OEd9QIDdllqo/giphy.gif" alt="heart">
+        <p>I have a tiny surprise for you. Ready?</p>
+        <button onclick="next(2)">Let's Go!</button>
+    </div>
 
-<!-- SCREEN 2 -->
-<div id="s2" class="screen">
-    <h2>Puzzle 1 🧠</h2>
-    <p>What’s something I always tell you?</p>
-    <input id="a1">
-    <br>
-    <button onclick="check1()">Submit</button>
-    <p id="e1"></p>
-</div>
+    <div id="s2" class="screen">
+        <h3>Question 1 🌸</h3>
+        <p>What's something I always tell you?</p>
+        <input type="text" id="a1" placeholder="Type here...">
+        <div id="e1" class="feedback"></div>
+        <button onclick="check1()">Check Answer</button>
+    </div>
 
-<!-- SCREEN 3 -->
-<div id="s3" class="screen">
-    <h2>Puzzle 2 💭</h2>
-    <p>Where did we first meet?</p>
-    <button onclick="wrong('ehhh not this 😝')">School</button>
-    <button onclick="correct(4)">Online</button>
-    <button onclick="wrong('nice try HAHA')">Cafe</button>
-    <p id="e2"></p>
-</div>
+    <div id="s3" class="screen">
+        <h3>Question 2 📍</h3>
+        <p>Where did we first meet?</p>
+        <button class="secondary" onclick="wrong(3, 'Try again! 🌸')">School</button>
+        <button class="secondary" onclick="next(4)">Online</button>
+        <button class="secondary" onclick="wrong(3, 'Nope! 🤭')">In a Cafe</button>
+        <div id="e2" class="feedback"></div>
+    </div>
 
-<!-- SCREEN 4 -->
-<div id="s4" class="screen">
-    <h2>Memory Test 🧸</h2>
-    <p>What’s my favourite thing about you?</p>
-    <button onclick="wrong('no but that’s still true 😭')">Your looks</button>
-    <button onclick="wrong('okay this is kinda true also')">Your laugh</button>
-    <button onclick="correct(5)">Everything</button>
-    <p id="e3"></p>
-</div>
+    <div id="s4" class="screen">
+        <h3>Question 3 🧸</h3>
+        <p>What's my favorite thing about you?</p>
+        <button class="secondary" onclick="wrong(4, 'Cute, but try again!')">Your Smile</button>
+        <button onclick="next(5)">Everything</button>
+        <button class="secondary" onclick="wrong(4, 'That too, but...')">Your Kindness</button>
+        <div id="e3" class="feedback"></div>
+    </div>
 
-<!-- SCREEN 5 -->
-<div id="s5" class="screen">
-    <h2>Mini Game 🎯</h2>
-    <p>Tap the correct button 3 times!</p>
-    <button onclick="tapGame()">Tap me!</button>
-    <p id="tapCount"></p>
-</div>
+    <div id="s5" class="screen">
+        <h3>Mini Game 🎯</h3>
+        <p>Tap the heart 3 times!</p>
+        <div style="font-size: 3rem; cursor: pointer;" onclick="tapGame()">❤️</div>
+        <p id="tapDisplay">0 / 3</p>
+    </div>
 
-<!-- SCREEN 6 -->
-<div id="s6" class="screen">
-    <h2>Final Puzzle ❤️</h2>
-    <p>Type our special word</p>
-    <input id="a2">
-    <br>
-    <button onclick="check2()">Unlock</button>
-    <p id="e4"></p>
-</div>
+    <div id="s6" class="screen">
+        <h3>One last thing... 🔐</h3>
+        <p>Enter our special word:</p>
+        <input type="text" id="a2" placeholder="Hint: forever">
+        <div id="e4" class="feedback"></div>
+        <button onclick="checkFinal()">Unlock</button>
+    </div>
 
-<!-- SCREEN 7 -->
-<div id="s7" class="screen">
-    <h1>I love you ❤️</h1>
-    <img src="https://media.giphy.com/media/l4FGGafcOHmrlQxG0/giphy.gif">
-    <p>
-        You’re honestly the best thing that’s ever happened to me.<br>
-        I made this just for you… and I’d do it again 100 times.
-    </p>
-</div>
-
+    <div id="s7" class="screen">
+        <h1>I love you! ❤️</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6bmN4ZzV4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l4FGGafcOHmrlQxG0/giphy.gif" alt="celebrate">
+        <p style="line-height: 1.6;">
+            You’re the best thing that ever happened to me. <br>
+            Thanks for being you.
+        </p>
+    </div>
 </div>
 
 <script>
-let tap = 0;
+    let tapCount = 0;
+    const music = document.getElementById('bgm');
 
-function show(id){
-    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-    document.getElementById("s"+id).classList.add("active");
-}
-
-function startGame(){
-    document.getElementById("bgm").play();
-    show(2);
-}
-
-function check1(){
-    let v = document.getElementById("a1").value.toLowerCase();
-    if(v.includes("love")){
-        show(3);
-    } else {
-        document.getElementById("e1").innerText = "hmm… you sure? 😏";
+    function toggleMusic() {
+        return music.paused ? music.play() : music.pause();
     }
-}
 
-function correct(nextScreen){
-    show(nextScreen);
-}
-
-function wrong(msg){
-    document.getElementById("e2").innerText = msg;
-    document.getElementById("e3").innerText = msg;
-}
-
-function tapGame(){
-    tap++;
-    document.getElementById("tapCount").innerText = "Progress: " + tap + "/3";
-    if(tap >= 3){
-        show(6);
+    function updateProgress(step) {
+        const total = 7;
+        const width = (step / total) * 100;
+        document.getElementById('progress-bar').style.width = width + "%";
     }
-}
 
-function check2(){
-    let v = document.getElementById("a2").value.toLowerCase();
-    if(v === "forever"){
-        show(7);
-    } else {
-        document.getElementById("e4").innerText = "nopeee 😆 try again";
+    function next(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + id).classList.add('active');
+        updateProgress(id);
+        if(id === 2) music.play(); 
     }
-}
+
+    function check1() {
+        const val = document.getElementById('a1').value.toLowerCase();
+        if(val.includes("love")) {
+            next(3);
+        } else {
+            document.getElementById('e1').innerText = "Not quite! Think sweeter...";
+        }
+    }
+
+    function wrong(screenId, msg) {
+        document.getElementById('e' + (screenId - 1)).innerText = msg;
+    }
+
+    function tapGame() {
+        tapCount++;
+        document.getElementById('tapDisplay').innerText = tapCount + " / 3";
+        if(tapCount >= 3) next(6);
+    }
+
+    function checkFinal() {
+        const val = document.getElementById('a2').value.toLowerCase();
+        if(val === "forever") {
+            next(7);
+        } else {
+            document.getElementById('e4').innerText = "Almost! Try again.";
+        }
+    }
 </script>
 
 </body>
